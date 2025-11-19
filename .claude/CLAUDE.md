@@ -39,9 +39,11 @@ When creating pull requests, use this simple format:
 - Brief description of changes
 ```
 
+**CRITICAL: Whenever a PR is created or updated, ALWAYS include the PR URL at the end of the message.**
+
 ## Supported Commit Types
 - `feat`: New features
-- `fix`: Bug fixes  
+- `fix`: Bug fixes
 - `docs`: Documentation changes
 - `chore`: Maintenance tasks
 - `refactor`: Code refactoring
