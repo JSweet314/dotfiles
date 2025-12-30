@@ -1,0 +1,23 @@
+# This is Git's per-user configuration file.
+# Note: Configure user.name and user.email via `git config --global` or run the setup script.
+[user]
+	name = Your Name
+	email = your.email@example.com
+[core]
+	excludesfile = /Users/jsweet/.gitignore_global
+	editor = /usr/bin/vim
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path = 
+[mergetool "sourcetree"]
+	cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[commit]
+	template = /Users/jsweet/.stCommitMsg
+	gpgSign = true
+[alias]
+    cleanup = "!git branch --merged master | grep  -v '\\*\\|master\\|develop' | xargs -n 1 git branch -d"
+[tag]
+	forceSignAnnotated = true
+[gpg]
+	program = gpg2
