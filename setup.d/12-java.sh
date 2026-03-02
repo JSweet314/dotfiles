@@ -12,7 +12,16 @@ if ask "$os: Setup Java ${java_version}?" Y; then
         brew install --cask "temurin${java_version}"
 
     elif [[ "$os" == "ubuntu" ]]; then
-        echo "$os: TODO"
+        sudo apt-get update -y
+        # Try specific version first, fall back to default-jdk
+        if apt-cache show "openjdk-${java_version}-jdk" >/dev/null 2>&1; then
+            sudo apt-get install -y "openjdk-${java_version}-jdk"
+            echo "JAVA_HOME=/usr/lib/jvm/java-${java_version}-openjdk-amd64"
+        else
+            echo "OpenJDK ${java_version} not available, installing default-jdk..."
+            sudo apt-get install -y default-jdk
+            echo "Run 'update-java-alternatives -l' to see installed versions"
+        fi
     fi
 fi
 

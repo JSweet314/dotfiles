@@ -18,6 +18,6 @@ alias la='ls -A'
 alias l='ls -CF'
 alias gocode="cd ~/repos/github"
 alias today="date -I"
-
-
+alias vim=nvim
+alias vi=nvim
 

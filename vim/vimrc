@@ -178,7 +178,38 @@ if !has('nvim')
 endif
 
 " Use the system clipboard.
-set clipboard=unnamed
+set clipboard=unnamedplus
+
+" WSL clipboard integration - use win32yank if available, fall back to clip.exe
+if has('wsl')
+    if executable('win32yank.exe')
+        let g:clipboard = {
+            \ 'name': 'win32yank',
+            \ 'copy': {
+            \   '+': 'win32yank.exe -i --crlf',
+            \   '*': 'win32yank.exe -i --crlf',
+            \ },
+            \ 'paste': {
+            \   '+': 'win32yank.exe -o --lf',
+            \   '*': 'win32yank.exe -o --lf',
+            \ },
+            \ 'cache_enabled': 0,
+            \ }
+    else
+        let g:clipboard = {
+            \ 'name': 'WslClipboard',
+            \ 'copy': {
+            \   '+': 'clip.exe',
+            \   '*': 'clip.exe',
+            \ },
+            \ 'paste': {
+            \   '+': '/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+            \   '*': '/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+            \ },
+            \ 'cache_enabled': 0,
+            \ }
+    endif
+endif
 
 " Enable saving backups (swapfiles) and store vim backups in a temp dir
 " rather than the local dir.

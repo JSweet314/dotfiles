@@ -4,7 +4,7 @@ if ask "$os: install or upgrade zsh?" N; then
         brew install zsh zsh-completions
 
         # Get the installed zsh location and desired location.
-        bash_brew_path="/opt/homebrew/bin/zsh"
+        zsh_brew_path="/opt/homebrew/bin/zsh"
         zsh_local_path="/usr/local/bin/zsh"
 
         # Create /usr/local/bin/zsh and add it to the allowed shells.
@@ -44,7 +44,7 @@ if ask "$os: Add .shell.sh to .zshrc?" Y; then
         # Ask the user if they'd like to source the shell config.
         if ask "$os: .shell.sh is not sourced in '${config_file}' add it?" Y; then
             echo "" >> "${config_file}"
-            echo "# Source my personal (github.com/dwmkerr/dotfiles) configuration." >> "${config_file}"
+            echo "# Source my personal dotfiles configuration." >> "${config_file}"
             echo "${source_command}" >> "${config_file}"
         fi
     fi
@@ -52,7 +52,7 @@ fi
 
 # If we have created a new local zsh, offer the option to set the default
 # shell.
-zsh_local_path="/usr/local/bin/bash"
+zsh_local_path="/usr/local/bin/zsh"
 if [ -e "${zsh_local_path}" ]; then
     if ask "$os: Change shell (chsh) to: '${zsh_local_path}'?" N; then
         # Link the system zsh to local zsh.

@@ -24,8 +24,19 @@ if [ -f ~/.bashrc ]; then
 fi
 EOF
     elif [[ "$os" == "ubuntu" ]]; then
-        echo "$os: not yet implemented"
-        exit 1
+        sudo apt-get update -y
+        sudo apt-get install -y bash bash-completion
+
+        # Ensure .bash_profile sources .bashrc for login shell consistency
+        if [[ ! -f ~/.bash_profile ]] || ! grep -q "source ~/.bashrc" ~/.bash_profile; then
+            cat << 'EOF' >> ~/.bash_profile
+
+# Source .bashrc - this'll then source my dotfiles.
+if [ -f ~/.bashrc ]; then
+  source ~/.bashrc
+fi
+EOF
+        fi
     fi
 fi
 
@@ -52,7 +63,7 @@ if ask "$os: Add .shell.sh to .bashrc?" N; then
         # Ask the user if they'd like to source the shell config.
         if ask "$os: .shell.sh is not sourced in '${config_file}' add it?" N; then
             echo "" >> "${config_file}"
-            echo "# Source my personal (github.com/dwmkerr/dotfiles) configuration." >> "${config_file}"
+            echo "# Source my personal dotfiles configuration." >> "${config_file}"
             echo "${source_command}" >> "${config_file}"
         fi
     fi

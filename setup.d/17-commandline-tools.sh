@@ -19,8 +19,9 @@ if [[ "$os" == "osx" ]]; then
     brew install fzf
     $(brew --prefix)/opt/fzf/install
 elif [[ "$os" == "ubuntu" ]]; then
-    echo "Not yet implemented."
-    exit 1
+    echo "$os: Installing fzf..."
+    sudo apt-get update -y
+    sudo apt-get install -y fzf
 fi
 
 # Setup wiktionary cli.

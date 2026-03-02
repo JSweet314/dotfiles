@@ -4,14 +4,14 @@
 # This file should be sourced at the end of ~/.bashrc or ~/.zshrc
 
 # If we are not running interactively do not continue loading this file.
-[[ $- != *i* ]] && return
+case $- in *i*) ;; *) return ;; esac
 
 # Set our preferred editor (both visual and line mode to be safe).
 export EDITOR="vi"
 export VISUAL="vi"
 
 # Setup the path. Add local bin folders.
-export PATH="/usr/local/bin:/usr/local/sbin:$PATH"
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/local/sbin:$PATH"
 
 # Set the local shell.
 # Not good as it is not respecting what we use in setup.sh but still need a way
@@ -20,16 +20,13 @@ if [ -e "/usr/local/bin/bash" ]; then
     export SHELL="/usr/local/bin/bash"
 fi
 
-# Set a shell option but don't fail if it doesn't exist!
-safe_set() { shopt -s "$1" >/dev/null 2>&1 || true; }
-
-# Set some options to make working with folders a little easier. Note that we
-# send all output to '/dev/null' as startup files should not write to the
-# terminal and older shells might not have these options.
-safe_set autocd         # Enter a folder name to 'cd' to it.
-safe_set cdspell        # Fix minor spelling issues with 'cd'.
-safe_set dirspell       # Fix minor spelling issues for commands.
-safe_set cdable_vars    # Allow 'cd varname' to switch directory.
+# Set shell options based on shell type.
+# Bash uses shopt, Zsh uses setopt with different option names.
+if [ -n "$BASH_VERSION" ]; then
+    shopt -s autocd cdspell dirspell cdable_vars 2>/dev/null
+elif [ -n "$ZSH_VERSION" ]; then
+    setopt AUTO_CD CORRECT 2>/dev/null
+fi
 
 # Uncomment the below if you want to be able to 'cd' into directories that are
 # not just relative to the current location. For example, if the below was
@@ -38,14 +35,16 @@ safe_set cdable_vars    # Allow 'cd varname' to switch directory.
 # CDPATH="~:~/repos"
 
 # Configure the history to make it large and support multi-line commands.
-safe_set histappend                  # Don't overwrite the history file, append.
-safe_set cmdhist                     # Multi-line commands are one entry only.
-PROMPT_COMMAND='history -a'          # Before we prompt, save the history.
-HISTSIZE=10000                       # A large number of commands per session.
-HISTFILESIZE=100000                  # A huge number of commands in the file.
-# HISTCONTROL="ignorespace:ignoredup" # Ignore starting with space or duplicates?
-# export HISTIGNORE="ls:history"     # Any commands we want to not record?
-# HISTTIMEFORMAT='%F %T '            # Do we want a timestamp for commands?
+if [ -n "$BASH_VERSION" ]; then
+    shopt -s histappend cmdhist 2>/dev/null
+    PROMPT_COMMAND='history -a'
+    HISTSIZE=10000
+    HISTFILESIZE=100000
+elif [ -n "$ZSH_VERSION" ]; then
+    setopt INC_APPEND_HISTORY HIST_IGNORE_DUPS 2>/dev/null
+    HISTSIZE=10000
+    SAVEHIST=100000
+fi
 
 # Add support to the terminal for colours.
 #   See: https://github.com/nathanbuchar/atom-one-dark-terminal
@@ -56,9 +55,14 @@ export LSCOLORS=ExFxBxDxCxegedabagacad
 export TERM="xterm-256color"
 alias tmux="tmux -2"
 
-if [[ $COLORTERM == gnome-* && $TERM == xterm ]]  && infocmp gnome-256color >/dev/null 2>&1; then export TERM=gnome-256color
-elif infocmp xterm-256color >/dev/null 2>&1; then export TERM=xterm-256color
-fi
+case "${COLORTERM:-}" in
+    gnome-*)
+        if [ "$TERM" = "xterm" ] && infocmp gnome-256color >/dev/null 2>&1; then
+            export TERM=gnome-256color
+        fi
+        ;;
+esac
+if infocmp xterm-256color >/dev/null 2>&1; then export TERM=xterm-256color; fi
 
 # Set the language. This is required for some Python tools.
 # Fix 'perl: warning: Setting locale failed.'
@@ -74,7 +78,7 @@ fi
 TMUX_NO_EXEC=1
 if command -v tmux >/dev/null 2>&1; then
     IS_IN_IDE=0
-    if [[ "$TERM_PROGRAM" == "vscode" || -n "$INTELLIJ_ENVIRONMENT_READER" ]]; then
+    if [ "$TERM_PROGRAM" = "vscode" ] || [ -n "$INTELLIJ_ENVIRONMENT_READER" ]; then
         IS_IN_IDE=1
     fi
     if [ "${IS_IN_IDE}" != "1" ]; then
@@ -118,7 +122,7 @@ fi
 
 # If we have a .private folder, source everything in it. This is useful for
 # automatically loading things like project specific secrets.
-if [[ -d $HOME/.shell-private.d ]]; then
+if [ -d "$HOME/.shell-private.d" ]; then
     for private in $HOME/.shell-private.d/*; do
         [ -e "$private" ] || continue
         source "$private"
@@ -128,5 +132,7 @@ fi
 # Set my preferred prompt.
 set_ps1 "sweet" || true
 
-# Add System32 to WSL PATH
-export PATH="$PATH:/mnt/c/Windows/System32"
+# Add System32 to WSL PATH (only if running in WSL)
+if [ -d "/mnt/c/Windows/System32" ]; then
+    export PATH="$PATH:/mnt/c/Windows/System32"
+fi

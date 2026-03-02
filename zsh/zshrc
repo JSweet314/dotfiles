@@ -1,0 +1,20 @@
+# zshrc - Zsh-specific configuration
+# Sources the common shell.sh configuration
+
+# Zsh-specific options (set before sourcing shell.sh)
+setopt PROMPT_SUBST
+setopt INC_APPEND_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt EXTENDED_GLOB
+setopt NO_CASE_GLOB
+
+# History settings
+HISTFILE="${HOME}/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=100000
+
+# Load completions
+autoload -Uz compinit && compinit
+
+# Source common shell config
+[ -r ~/.shell.sh ] && source ~/.shell.sh

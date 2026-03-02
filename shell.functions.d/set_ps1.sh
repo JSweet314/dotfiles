@@ -144,7 +144,16 @@ set_ps1() {
 
 # Build a string that shows:
 # - The current context name (if it exists)
-isFunction() { declare -Ff "$1" >/dev/null; }
+# Check if a function exists (cross-shell compatible)
+isFunction() {
+    if [ -n "$BASH_VERSION" ]; then
+        declare -Ff "$1" >/dev/null 2>&1
+    elif [ -n "$ZSH_VERSION" ]; then
+        whence -f "$1" >/dev/null 2>&1
+    else
+        command -v "$1" >/dev/null 2>&1
+    fi
+}
 function _context_info() {
     isFunction "context" || return
     local fg_yellow=$(tput setaf 3)

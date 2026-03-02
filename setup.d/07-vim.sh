@@ -14,6 +14,20 @@ elif [[ "$os" == "ubuntu" ]]; then
     fi
 fi
 
+# Install win32yank for WSL clipboard support
+if grep -qi microsoft /proc/version 2>/dev/null; then
+    if ask "WSL: Install win32yank for clipboard integration?" N; then
+        WIN32YANK_VERSION="0.1.1"
+        echo "WSL: Installing win32yank v${WIN32YANK_VERSION}..."
+        curl -sLo /tmp/win32yank.zip "https://github.com/equalsraf/win32yank/releases/download/v${WIN32YANK_VERSION}/win32yank-x64.zip"
+        unzip -p /tmp/win32yank.zip win32yank.exe > /tmp/win32yank.exe
+        chmod +x /tmp/win32yank.exe
+        sudo mv /tmp/win32yank.exe /usr/local/bin/
+        rm /tmp/win32yank.zip
+        echo "WSL: win32yank installed to /usr/local/bin/"
+    fi
+fi
+
 # Make sure vi always goes to nvim.
 if ask "$os: Symlink 'vi' and 'vim' to 'nvim'?" N; then
     sudo ln -sf "$(which nvim)" /usr/local/bin/vi

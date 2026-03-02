@@ -1,73 +1,58 @@
+# sourceenv - Source environment variables from a .env file
+# POSIX-compatible implementation for bash and zsh
+
 sourceenv() {
-  local name="sourceenv"
-  local verbose=false
+    local env_file="${1:-.env}"
 
-  # Parse arguments
-  while [[ $# -gt 0 ]]; do
-    case $1 in
-      -h)
-        echo "usage: ${name} [-v] [<path_to_env_file>]"
-        echo "  Sources environment variable definitions from a .env file, e.g:"
-        echo "  KEY=VALUE"
-        echo "  -v  verbose mode (show values being set)"
-        exit 0
-        ;;
-      -v)
-        verbose=true
-        shift
-        ;;
-      *)
-        env_file="$1"
-        shift
-        ;;
-    esac
-  done
+    if [ "$1" = "-h" ]; then
+        echo "usage: sourceenv [<path_to_env_file>]"
+        echo "  Sources environment variable definitions from a .env file"
+        echo "  Format: KEY=VALUE (quotes optional)"
+        return 0
+    fi
 
-  # Determine the path to the environment file
-  env_file="${env_file:-.env}"
+    if [ ! -f "$env_file" ]; then
+        echo "error: ${env_file} not found"
+        echo "usage: sourceenv [<path_to_env_file>]"
+        return 1
+    fi
 
-  if [ ! -f "$env_file" ]; then
-    echo "error: ${env_file} not found"
-    echo "usage: ${name} [-v] [<path_to_env_file>]"
-  else
-    # Process each line in the env file
     while IFS= read -r line || [ -n "$line" ]; do
-      # Skip empty lines and comment lines
-      [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]] && continue
+        # Skip empty lines and comments
+        case "$line" in
+            ''|'#'*) continue ;;
+            *) ;;
+        esac
 
-      # Remove inline comments (but not inside quotes)
-      if [[ "$line" =~ ^([^#]*[^[:space:]])([[:space:]]*#.*)?$ ]]; then
-        line="${BASH_REMATCH[1]}"
-      fi
+        # Skip lines that are only whitespace
+        case "$line" in
+            *[!\ ]*) ;;
+            *) continue ;;
+        esac
 
-      # Split on first = sign
-      if [[ "$line" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
-        var_name="${BASH_REMATCH[1]}"
-        var_value="${BASH_REMATCH[2]}"
+        # Extract variable name and value using parameter expansion
+        var_name="${line%%=*}"
+        var_value="${line#*=}"
 
-        # Remove surrounding quotes if present
-        if [[ "$var_value" =~ ^\"(.*)\"$ ]] || [[ "$var_value" =~ ^\'(.*)\'$ ]]; then
-          var_value="${BASH_REMATCH[1]}"
-        fi
+        # Validate variable name format
+        case "$var_name" in
+            [A-Za-z_]*) ;;
+            *) continue ;;
+        esac
 
-        # Check if variable already exists and show status
-        if [[ -n "${!var_name:-}" ]]; then
-          if [[ "$verbose" == true ]]; then
-            echo -e "\033[34m${var_name}\033[0m: updated ($var_value)"
-          else
-            echo -e "\033[34m${var_name}\033[0m: updated"
-          fi
-        else
-          if [[ "$verbose" == true ]]; then
-            echo -e "\033[32m${var_name}\033[0m: set ($var_value)"
-          else
-            echo -e "\033[32m${var_name}\033[0m: set"
-          fi
-        fi
+        # Strip surrounding quotes if present
+        case "$var_value" in
+            \"*\")
+                var_value="${var_value#\"}"
+                var_value="${var_value%\"}"
+                ;;
+            \'*\')
+                var_value="${var_value#\'}"
+                var_value="${var_value%\'}"
+                ;;
+        esac
 
-        # Set the variable
+        echo "${var_name}: set"
         export "${var_name}=${var_value}"
-      fi
     done < "$env_file"
-  fi
 }
