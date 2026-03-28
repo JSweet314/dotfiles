@@ -1,4 +1,8 @@
-alias ls="ls -lFsh --color=auto"
+if [ "$(uname)" = "Darwin" ]; then
+    alias ls="ls -lFshG"
+else
+    alias ls="ls -lFsh --color=auto"
+fi
 alias ga="git add"
 alias gb="git branch"
 alias gs="git status"
