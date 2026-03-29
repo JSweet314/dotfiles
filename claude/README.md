@@ -2,10 +2,6 @@
 
 Configuration and setup for [Claude Code](https://claude.ai/code) CLI.
 
-## GitHub Action
-
-Claude Code can run on GitHub issues and PRs via the official `claude-code-action`. Mention `@claude` in an issue or PR comment to trigger it. See [docs/claude-code-github](../docs/claude-code-github/README.md) for setup, template workflow, and credential strategy.
-
 ## Configuration
 
 Configuration files are managed via symlinks from this directory:
@@ -45,12 +41,6 @@ Enabled plugins are stored in `settings.json`. To set up from scratch:
 /plugin marketplace add claude-toolkit
 /plugin install skills@claude-toolkit
 /plugin install toolkit@claude-toolkit
-/plugin install dwmkerr@claude-toolkit
-
-# Personal agents (research, writing, typescript) and protocols
-/plugin marketplace add dwmkerr-claude-toolkit
-/plugin install dwmkerr-toolkit@dwmkerr-claude-toolkit
-/plugin install protocols@dwmkerr-claude-toolkit
 
 # Ark platform agents
 /plugin marketplace add agents-at-scale-ark
@@ -124,7 +114,7 @@ Tab completion for the `claude` CLI (flags, subcommands, model names, etc.). Wor
 **Standalone install** — add to your `~/.bashrc` or `~/.zshrc`:
 
 ```bash
-source <(curl -fsSL https://raw.githubusercontent.com/dwmkerr/dotfiles/main/shell.d/claude-autocomplete.sh)
+source <(curl -fsSL https://raw.githubusercontent.com/jsweet314/dotfiles/main/shell.d/claude-autocomplete.sh)
 ```
 
 ## Offline Coding with LM Studio

@@ -1,7 +1,7 @@
 # Claude Code CLI tab completion for bash and zsh.
 #
 # Source this file in your shell profile, or install with:
-#   source <(curl -fsSL https://raw.githubusercontent.com/dwmkerr/dotfiles/main/shell.d/claude-autocomplete.sh)
+#   source <(curl -fsSL https://raw.githubusercontent.com/jsweet314/dotfiles/main/shell.d/claude-autocomplete.sh)
 
 _claude_completions() {
     local cur prev commands opts

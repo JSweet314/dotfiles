@@ -33,12 +33,7 @@ if ask "$os: Some changes may require a restart - restart now?" N; then
     fi
 fi
 
-# Ask whether a restore of private files is needed.
-if ask "$os: configure AWS_PROFILE and restore private files?" "N"; then
-    make private-files-restore
-fi
-
 # Update the remote.
 if ask "$os: update dotfiles remote to ssh?" "N"; then
-    git remote set-url origin "git@github.com:dwmkerr/dotfiles.git"
+    git remote set-url origin "git@github.com:jsweet314/dotfiles.git"
 fi

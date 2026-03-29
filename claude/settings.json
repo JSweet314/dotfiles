@@ -90,23 +90,11 @@
     "toolkit@claude-toolkit": true,
     "ai26@ai26": true,
     "document-skills@anthropic-agent-skills": true,
-    "dwmkerr@claude-toolkit": true,
     "superpowers@claude-plugins-official": true,
     "cx@ccp": true,
     "ps@pspipe": true,
-    "protocols@dwmkerr-claude-toolkit": true,
-    "dwmkerr-toolkit@dwmkerr-claude-toolkit": true,
     "protocols@claude-toolkit": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "git-workforest@git-workforest": true
-  },
-  "extraKnownMarketplaces": {
-    "git-workforest": {
-      "source": {
-        "source": "github",
-        "repo": "dwmkerr/git-workforest"
-      }
-    }
+    "gopls-lsp@claude-plugins-official": true
   },
   "alwaysThinkingEnabled": true,
   "skipDangerousModePermissionPrompt": true

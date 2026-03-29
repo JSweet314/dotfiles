@@ -128,11 +128,5 @@ if [[ -d $HOME/.shell-private.d ]]; then
     done
 fi
 
-# If it exists, source my work in progress 'context' project.
-context_path="${HOME}/repos/github/dwmkerr/context/context.sh"
-if [ -e "${context_path}" ]; then
-    source "${context_path}"
-fi
-
 # Set my preferred prompt.
-set_ps1 "dwmkerr" || true
+set_ps1 "jsweet" || true

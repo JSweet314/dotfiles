@@ -177,7 +177,7 @@
   "Description" : "Default",
   "Unlimited Scrollback" : false,
   "Use Italic Font" : true,
-  "Working Directory" : "\/Users\/dwmkerr",
+  "Working Directory" : "\/Users\/jsweet",
   "Selected Text Color (Dark)" : {
     "Red Component" : 0.67058825492858887,
     "Color Space" : "sRGB",
@@ -280,7 +280,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.46274510025978088
   },
-  "Name" : "dwmkerr-recording",
+  "Name" : "jsweet-recording",
   "Ansi 11 Color (Dark)" : {
     "Red Component" : 0.89803922176361084,
     "Color Space" : "sRGB",

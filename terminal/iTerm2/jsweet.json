@@ -524,7 +524,7 @@
     "Alpha Component" : 1,
     "Green Component" : 0.42352941632270813
   },
-  "Name" : "dwmkerr",
+  "Name" : "jsweet",
   "Use Tab Color (Dark)" : false,
   "Load Shell Integration Automatically" : true,
   "Transparency" : 0.43588169642857144,
@@ -660,7 +660,7 @@
   },
   "Use Cursor Guide (Light)" : false,
   "Custom Directory" : "Recycle",
-  "Working Directory" : "\/Users\/dwmkerr",
+  "Working Directory" : "\/Users\/jsweet",
   "ASCII Anti Aliased" : true,
   "Shortcut" : "",
   "Mouse Reporting" : true,

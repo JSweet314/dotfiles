@@ -30,10 +30,10 @@ elif [[ "$os" == "ubuntu" ]]; then
 fi
 
 # Configure Git.
-if ask "$os: Configure git for dwmkerr user and GPG signing?" N; then
-    git config --global user.name "Dave Kerr"
-    git config --global user.email "dwmkerr@gmail.com"
-    git config --global user.signingKey "35D965FB60ACC2E94E605038F780C45862199FEC"
+if ask "$os: Configure git for jsweet user and GPG signing?" N; then
+    git config --global user.name "Jonathan Sweet"
+    git config --global user.email "Jonathan.H.Sweet@gmail.com"
+    git config --global user.signingKey "E1F87FF66757CBB8"
     git config --global commit.gpgSign true
     git config --global tag.forceSignAnnotated true
     git config --global gpg.program "gpg"
