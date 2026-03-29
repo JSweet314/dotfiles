@@ -30,7 +30,7 @@ record() {
     echo "Usage: record <directory> <output> <ps1> <profile> <title>"
     echo "  directory: the directory to move to and start the recording in"
     echo "  output   : the output filename, e.g: 'demo' (will be saved in <directory>) "
-    echo "  ps1      : (optional) the ps1 name to use (default 'dwmkerr')"
+    echo "  ps1      : (optional) the ps1 name to use (default 'jsweet')"
     echo "  title    : (optional) the title of the window"
     echo "  profile  : (optional) the iTerm profile to use"
     return 1
@@ -39,9 +39,9 @@ record() {
   # Grab the parameters.
   local dir="${1:-$PWD}"
   local outfile="${2:-recording}"
-  local ps1="${3:-dwmkerr}"
+  local ps1="${3:-jsweet}"
   local title="${4:-Terminal AI}"
-  local profile="${5:-dwmkerr-recording}"
+  local profile="${5:-jsweet-recording}"
 
   # Add your recording logic here, using $dir and $outfile
   echo "Recording from directory '$dir' to file '$outfile' with profile '${profile}'..."
@@ -54,7 +54,7 @@ record() {
   # - Convert to SVG: `./scripts/demo-to-svg.sh`
   #
   # For this script to work:
-  # 1. make sure you have an iterm profile named 'dwmkerr-recording'
+  # 1. make sure you have an iterm profile named 'jsweet-recording'
   # 2. This profile is in my dotfiles
   # 3. The profile should be windowed, and sized to 80x15.
   osascript <<EOF

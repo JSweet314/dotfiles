@@ -52,7 +52,7 @@ if ask "$os: Add .shell.sh to .bashrc?" N; then
         # Ask the user if they'd like to source the shell config.
         if ask "$os: .shell.sh is not sourced in '${config_file}' add it?" N; then
             echo "" >> "${config_file}"
-            echo "# Source my personal (github.com/dwmkerr/dotfiles) configuration." >> "${config_file}"
+            echo "# Source my personal (github.com/jsweet314/dotfiles) configuration." >> "${config_file}"
             echo "${source_command}" >> "${config_file}"
         fi
     fi

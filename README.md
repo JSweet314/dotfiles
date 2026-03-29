@@ -12,7 +12,7 @@ Some key features are:
 - Small, simple scripts to setup 'features', such as Ruby and `rbenv`, Python, Vim and so on
 - Small, simple scripts which are sourced into your shell profile, providing things like auto-completion
 - Management of dotfiles such as `~/.vimrc` and `~/.gitconfig`
-- Optional management of private file, such as SSH keys, as long as you have access to an AWS S3 bucket
+- Management of dotfiles with symlinks and modular setup scripts
 
 ⚠️ **Warning**: I have tried wherever possible to ensure no _destructive_ change will happen when working with the scripts or commands in this project, without explicit user intervention (i.e. the user typing `yes` to make changes). The goal is that you can run the setup scripts without changing _anything_ unless you explicitly choose a feature. However, I cannot guarantee I haven't made an mistakes, so please exercise caution.
 
@@ -29,10 +29,6 @@ Some key features are:
 - [Introduction](#introduction)
 - [Detailed Documentation](#detailed-documentation)
 - [Quick Start](#quick-start)
-- [SSH Keys, GPG Keys and Private Files](#ssh-keys-gpg-keys-and-private-files)
-    - [Backing Up Private Files](#backing-up-private-files)
-    - [Restoring Private Files](#restoring-private-files)
-    - [Configuring Backup and Restore](#configuring-backup-and-restore)
 - [MacOS - Manual Steps](#macos---manual-steps)
     - [iTerm2 Configuration](#iterm2-configuration)
 - [Features](#features)
@@ -59,7 +55,6 @@ Some key features are:
 - [Cheat Sheet - Shell](#cheat-sheet---shell)
 - [Tooling Choices](#tooling-choices)
     - [Vim](#vim)
-- [Contributors](#contributors)
 - [TODO](#todo)
 
 <!-- vim-markdown-toc -->
@@ -86,65 +81,17 @@ Run the commands below to quickly setup or update a machine. Note that the defau
 xcode-select --install
 
 # Create a working environment, in my standard format.
-mkdir -p ~/repos/github/dwmkerr
-cd ~/repos/github/dwmkerr
+mkdir -p ~/repos/github/jsweet314
+cd ~/repos/github/jsweet314
 
 # Clone the dotfiles - note that a new machine will not have my SSH key
-# so this is over https. Once the private files such as SSH keys are copied the
-# remote will be updated to use SSH.
-git clone https://github.com/dwmkerr/dotfiles.git
+# so this is over https. Once SSH keys are available the remote will be
+# updated to use SSH.
+git clone https://github.com/jsweet314/dotfiles.git
 cd dotfiles
 
 # Setup the machine - the script will run interactively.
 make setup
-```
-
-## SSH Keys, GPG Keys and Private Files
-
-SSH Keys, GPG Keys and Private Files (such as cloud configuration files, which contain sensitive information) can be backed up and restored to a folder on AWS.
-
-This means that to transfer sensitive information from one machine to another, you can simple run `backup-private-files` on the source machine, and `restore-private-files` on the target machine.
-
-### Backing Up Private Files
-
-As long as your AWS profile is configured, this is a one-liner:
-
-```sh
-make private-files-backup
-```
-
-You will be asked for confirmation before backing up any files.
-
-### Restoring Private Files
-
-Assuming you have the AWS CLI, GPG, and pinentry-mac installed (all of which are installed with `make setup`), run the following commands to create a profile (you will need credentials, which should be in the password manager):
-
-```sh
-# Restore private files:
-make private-files-restore
-```
-
-You will be asked for confirmation before restoring any files.
-
-### Configuring Backup and Restore
-
-The following variables can be used to configure the backup and restore process. The values shown are the defaults, so these only need to be changed if you are using a different S3 bucket or AWS profile name.
-
-```sh
-# Define the name of the AWS profile used to access the S3 bucket.
-# Default is "dwmkerr".
-DOTFILES_PRIVATE_PROFILE="dwmkerr" # Use whatever name makes sense for you!
-# Define the name of the AWS S3 bucket that stores private files.
-# Default is "dwmkerr-dotfiles-private".
-DOTFILES_PRIVATE_S3_BUCKET="dwmkerr-dotfiles-private"
-
-# Run AWS configure to create the named profile - you will be asked to provide
-# an access key and secret. If this is not setup the backup/restore scripts will
-# prompt you to configure.
-aws configure --profile 
-
-# Backup private files:
-make private-files-backup
 ```
 
 ## MacOS - Manual Steps
@@ -162,9 +109,9 @@ Profiles are in `terminal/iTerm2/` and loaded as [dynamic profiles](https://iter
 
 | Profile | Purpose |
 |---------|---------|
-| `dwmkerr` | Default terminal |
-| `dwmkerr-recording` | No transparency, for screen recordings |
-| `dwmkerr-agent` | Agent identity, dark purple background, isolated tmux |
+| `jsweet` | Default terminal |
+| `jsweet-recording` | No transparency, for screen recordings |
+| `jsweet-agent` | Agent identity, dark purple background, isolated tmux |
 
 Install profiles:
 
@@ -190,15 +137,6 @@ These steps are work in progress.
 ## Features
 
 Each of the 'features' listed below typically has a `./setup.d/x-<feature-name>.sh` script to _install or upgrade_ the feature. Some also have a `./.shell.d/x-<feature-name>.sh` file which is sourced by interactive shells if commands need to be run on shell startup (such as enabled `pyenv` and similar features. The numbers are used to ensure that if there _are_ dependencies on features, we try and install in the right order.
-
-**Private Files**
-
-Private files, such as GPG and SSH keys can be backed up or restored with the commands below:
-
-```
-make private-files-backup
-make private-files-restore
-```
 
 Shell configuration which is private can be kept in `~/.shell.private.d/` - this folder will be loaded by `~/.shell.sh` but not checked in.
 
@@ -286,7 +224,7 @@ The [`set_ps1.sh`](./shell.d/set_ps1.sh) can be used to set `PS1` styles:
 $ set_ps1 debian
 ```
 
-The `PS1` is converted to Z-Shell format if the current shell is `zsh`. My current 'default' theme is named `dwmkerr`.
+The `PS1` is converted to Z-Shell format if the current shell is `zsh`. My current 'default' theme is named `jsweet`.
 
 ## Shell Scripts and Aliases
 
@@ -309,7 +247,7 @@ The following shell commands are setup:
 | [`revcut`](./shell.d/functions.sh)        | Cut, but in reverse (i.e. from the last to the first delimiter).    |
 | [`toggle_bak`](./shell.d/functions.sh)    | Toggle *.bak off or on a file (useful to disable config etc).    |
 | **Git Functions**                         |                                                                     |
-| [`ghclone`](./shell.d/git.sh)             | Clone from GitHub, e.g: `ghclone dwmkerr/effective-shell`.          |
+| [`ghclone`](./shell.d/git.sh)             | Clone from GitHub, e.g: `ghclone jsweet314/dotfiles`.               |
 
 ### Shell Scripts
 
@@ -488,46 +426,6 @@ These are just some common commands I often forget:
 
 I was impressed enough with the comments on [this post](https://erikzaadi.com/2016/02/11/moving-from-vundle-to-vim-plug/) to make the switch, particularly as [coc](https://github.com/neoclide/coc.nvim) doesn't support Vundle, meaning I had to give Plug a try.
 
-## Contributors
-
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
-
-Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%">
-        <a href="https://github.com/dwmkerr">
-          <img src="https://avatars.githubusercontent.com/u/1271997?v=4" width="100px;" alt="Dave Kerr"/><br />
-          <sub><b>Dave Kerr</b></sub>
-        </a><br />
-        <a href="https://github.com/dwmkerr/dotfiles/commits?author=dwmkerr" title="Code">💻</a>
-        <a href="https://github.com/dwmkerr/dotfiles/commits?author=dwmkerr" title="Documentation">📖</a>
-        <a href="#ideas-dwmkerr" title="Ideas, Planning, & Feedback">🤔</a>
-      </td>
-      <td align="center" valign="top" width="14.28%">
-        <a href="https://github.com/LoKolbasz">
-          <img src="https://avatars.githubusercontent.com/LoKolbasz" width="100px;" alt="LoKolbasz"/><br />
-          <sub><b>LoKolbasz</b></sub>
-        </a><br />
-        <a href="#ideas-LoKolbasz" title="Ideas, Planning, & Feedback">🤔</a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
-
 ## TODO
 
 - [ ] fix: correct slow terminal startup
@@ -546,4 +444,4 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [ ] Note; javascript projects can get CoC support by adding a jsconfig.json file as per https://code.visualstudio.com/docs/languages/jsconfig then :CocInstall coc-tsserver
 - [ ] Note; golang projects can get CoC support by adding :CocInstall coc-go
 - [ ] update all to neovim
-- [ ] todo: document shell shortcuts (repos/dwmkerr)
+- [ ] todo: document shell shortcuts (repos/jsweet314)

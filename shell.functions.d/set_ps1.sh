@@ -111,20 +111,20 @@ set_ps1() {
             PS1="\$(_git_info)"$'\n'"\\[${bold}${fg_green}\]\u@\h:\[${fg_blue}\]\w\[${fg_white}\]\\$\[${reset}\] "
         ;;
 
-        dwmkerr)
+        jsweet)
             # The current folder, up to 3 items shown, the git info, then the prompt.
             # Starts with a leading newline to space out commands.
             PS1=$'\n'"\$(type _identity_info &>/dev/null && _identity_info)\[${bold}${fg_blue}\$(_pwd_max_folders 3)${reset}\] \$(_git_info)\$(_python_info) "$'\n'"\[${bold}${fg_white}\]\\$\[${reset}\] "
         ;;
 
-        dwmkerr_simple)
+        jsweet_simple)
             # The current folder, up to 3 items shown.
             # Simplified, good for demos.
             PS1=$'\n'"\[${bold}${fg_blue}\$(_pwd_max_folders 3)${reset}\] "$'\n'"\[${bold}${fg_white}\]\\$\[${reset}\] "
         ;;
 
-        dwmkerr_context)
-            # Same as 'dwmkerr' but with the 'context' app information.
+        jsweet_context)
+            # Same as 'jsweet' but with the 'context' app information.
             PS1=$'\n'"\[${bold}${fg_blue}\$(_pwd_max_folders 3)${reset}\] \$(_git_info) \$(_context_info)"$'\n'"\[${bold}${fg_white}\]\\$\[${reset}\] "
         ;;
 

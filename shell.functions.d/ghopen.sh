@@ -9,10 +9,10 @@ ghopen() {
 
     local org_repo
     if [[ "${origin}" == git@* ]]; then
-        # SSH: git@github.com:dwmkerr/dotfiles.git
+        # SSH: git@github.com:jsweet314/dotfiles.git
         org_repo="${origin#*:}"
     else
-        # HTTPS: https://github.com/dwmkerr/dotfiles.git
+        # HTTPS: https://github.com/jsweet314/dotfiles.git
         org_repo="${origin#*github.com/}"
     fi
     org_repo="${org_repo%.git}"

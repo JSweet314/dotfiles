@@ -1,4 +1,4 @@
-# dwmkerr theme, based on on AVIT  ZSH Theme
+# jsweet theme, based on AVIT ZSH Theme
 
 # Define a newline character, rather than putting newlines directly into the
 # prompt, see: https://superuser.com/questions/382503/how-can-i-put-a-newline-in-my-zsh-prompt-without-causing-terminal-redraw-issues

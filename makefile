@@ -31,14 +31,6 @@ iterm-profiles: # Install iTerm2 dynamic profiles.
 	@jq -s '{"Profiles": .}' terminal/iTerm2/*.json > ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json
 	@echo "Installed $$(jq '.Profiles | length' ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json) profiles"
 
-.PHONY: private-files-backup
-private-files-backup: # Backup private config files (ssh keys etc).
-	./private-files/private-files-backup.sh
-
-.PHONY: private-files-restore
-private-files-restore: # Restore private config files (ssh keys etc).
-	./private-files/private-files-restore.sh
-
 .PHONY: install-binaries
 install-binaries: # Install dotfiles binaries to /usr/local/bin.
 	./scripts/install-binaries.sh
