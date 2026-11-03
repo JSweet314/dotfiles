@@ -15,6 +15,8 @@ link: # Creates symbolic links.
 	ln -sf ${PWD}/vim/coc-settings.json ~/.vim/coc-settings.json
 	ln -sf ${PWD}/vim/coc-settings.json ~/.config/nvim/coc-settings.json
 	ln -sf ${PWD}/tmux/tmux.conf ~/.tmux.conf
+	mkdir -p ~/.config/systemd/user
+	ln -sf ${PWD}/tmux/tmux.service ~/.config/systemd/user/tmux.service
 	# ln -sf ${PWD}/ack/ackrc ~/.ackrc
 	ln -sf ${PWD}/ag/ignore ~/.ignore
 	mkdir -p ~/.claude

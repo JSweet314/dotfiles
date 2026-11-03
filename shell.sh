@@ -86,7 +86,12 @@ if command -v tmux >/dev/null 2>&1; then
         # in tmux, start it.
         # TMUX_NO_EXEC=1 disables exec behavior (allows detaching to shell)
         if [ -z "$TMUX" ]; then
-            if [ "$TMUX_NO_EXEC" = "1" ]; then
+            # Start tmux service if systemd is available and service is installed
+            if command -v systemctl >/dev/null 2>&1 \
+                && systemctl --user cat tmux.service &>/dev/null; then
+                systemctl --user start tmux.service 2>/dev/null
+                tmux attach || tmux new-session
+            elif [ "$TMUX_NO_EXEC" = "1" ]; then
                 tmux attach || tmux new-session
             else
                 tmux attach || exec tmux new-session && exit
