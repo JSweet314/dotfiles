@@ -16,6 +16,19 @@ Some key features are:
 
 ⚠️ **Warning**: I have tried wherever possible to ensure no _destructive_ change will happen when working with the scripts or commands in this project, without explicit user intervention (i.e. the user typing `yes` to make changes). The goal is that you can run the setup scripts without changing _anything_ unless you explicitly choose a feature. However, I cannot guarantee I haven't made an mistakes, so please exercise caution.
 
+## Setting up a new Mac
+
+```sh
+git clone git@github.com:JSweet314/dotfiles.git ~/dotfiles && cd ~/dotfiles
+./setup.sh          # Homebrew, zsh, git, vim, tmux, etc. Each step is optional.
+make link           # Symlink shell, vim, tmux, Claude and VS Code config into ~.
+make iterm-profiles # Optional: install the iTerm2 profiles.
+```
+
+- `shell.private.d/` is gitignored. Copy secrets and machine-specific exports there by hand.
+- `home/.zshrc` is the previous Mac setup (oh-my-zsh, powerlevel10k). It is kept for reference and is not linked.
+- `tmux/tmux.service` (session persistence via systemd) is only linked on Linux/WSL.
+
 **Screenshot on MacOSX**
 
 ![Screenshot: MacOSX](./docs/screenshot_macosx.png)
