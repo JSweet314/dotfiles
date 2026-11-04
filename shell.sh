@@ -86,7 +86,9 @@ if command -v tmux >/dev/null 2>&1; then
         # in tmux, start it.
         # TMUX_NO_EXEC=1 disables exec behavior (allows detaching to shell)
         if [ -z "$TMUX" ]; then
-            # Start tmux service if systemd is available and service is installed
+            # Run tmux as a systemd user service so sessions survive closing
+            # the WSL terminal. Skipped where systemd or the unit is missing
+            # (macOS, fresh Linux).
             if command -v systemctl >/dev/null 2>&1 \
                 && systemctl --user cat tmux.service &>/dev/null; then
                 systemctl --user start tmux.service 2>/dev/null
@@ -137,7 +139,8 @@ fi
 # Set my preferred prompt.
 set_ps1 "sweet" || true
 
-# Add System32 to WSL PATH (only if running in WSL)
+# vim/vimrc shells out to clip.exe for the WSL clipboard, so it must be on PATH.
+# The directory check keeps this a no-op outside WSL.
 if [ -d "/mnt/c/Windows/System32" ]; then
     export PATH="$PATH:/mnt/c/Windows/System32"
 fi

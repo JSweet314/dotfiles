@@ -27,7 +27,32 @@ make iterm-profiles # Optional: install the iTerm2 profiles.
 
 - `shell.private.d/` is gitignored. Copy secrets and machine-specific exports there by hand.
 - `home/.zshrc` is the previous Mac setup (oh-my-zsh, powerlevel10k). It is kept for reference and is not linked.
-- `tmux/tmux.service` (session persistence via systemd) is only linked on Linux/WSL.
+- WSL/Ubuntu-only config is ignored on macOS. See [Windows / WSL (Ubuntu)](#windows--wsl-ubuntu).
+
+## Windows / WSL (Ubuntu)
+
+WSL support is kept in the repo and activates only when WSL is detected. The `wsl-ubuntu-snapshot` tag marks a known-good state.
+
+Prerequisites: WSL2 with Ubuntu and systemd enabled in `/etc/wsl.conf`:
+
+```ini
+[boot]
+systemd=true
+```
+
+```sh
+git clone git@github.com:JSweet314/dotfiles.git ~/dotfiles && cd ~/dotfiles
+./setup.sh   # Answer yes to 07-vim (win32yank) and 18-tmux-persistence.
+make link    # Also links tmux/tmux.service into ~/.config/systemd/user.
+```
+
+| Piece | File | Active when |
+|---|---|---|
+| tmux as a systemd user service, saved on shutdown via tmux-resurrect | `tmux/tmux.service`, `tmux/tmux-save.sh`, `setup.d/18-tmux-persistence.sh`, `shell.sh` | `systemctl` and the unit are installed |
+| Windows `System32` on `PATH` | `shell.sh` | `/mnt/c/Windows/System32` exists |
+| win32yank install | `setup.d/07-vim.sh` | `/proc/version` mentions Microsoft |
+| Vim/Neovim clipboard via win32yank or `clip.exe` | `vim/vimrc` | `has('wsl')` |
+| ConEmu terminal config | `pc/ConEmu` | manual import on Windows |
 
 **Screenshot on MacOSX**
 
