@@ -25,3 +25,16 @@ alias today="date -I"
 alias vim=nvim
 alias vi=nvim
 
+# Remove formatting from text in the clipboard (macOS only).
+if [ "$(uname)" = "Darwin" ]; then
+    alias clipclean="pbpaste | pbcopy"
+fi
+
+alias serve="python3 -m http.server 3000"
+
+# Use the shared ignore file with 'ag'.
+alias ag='ag --path-to-ignore ~/.ignore'
+
+# Open vim/bash without loading any config.
+alias vimnilla='vi -u NONE'
+alias bashnilla='bash --noprofile --norc'

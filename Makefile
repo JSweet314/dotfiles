@@ -6,29 +6,36 @@ help: # Show help for each of the Makefile recipes.
 
 .PHONY: link
 link: # Creates symbolic links.
-	ln -sf ${PWD}/shell.sh ~/.shell.sh
-	ln -sf ${PWD}/shell.d ~/.shell.d
-	ln -sf ${PWD}/shell.functions.d ~/.shell.functions.d
-	ln -sf ${PWD}/shell.private.d ~/.shell.private.d
-	ln -sf ${PWD}/zsh/zshrc ~/.zshrc
-	ln -sf ${PWD}/vim/vimrc ~/.vimrc
-	ln -sf ${PWD}/vim/coc-settings.json ~/.vim/coc-settings.json
-	ln -sf ${PWD}/vim/coc-settings.json ~/.config/nvim/coc-settings.json
-	ln -sf ${PWD}/tmux/tmux.conf ~/.tmux.conf
-	mkdir -p ~/.config/systemd/user
-	ln -sf ${PWD}/tmux/tmux.service ~/.config/systemd/user/tmux.service
-	# ln -sf ${PWD}/ack/ackrc ~/.ackrc
-	ln -sf ${PWD}/ag/ignore ~/.ignore
-	mkdir -p ~/.claude
-	ln -sf ${PWD}/.claude/CLAUDE.md ~/.claude/CLAUDE.md || echo "error: can't link CLAUDE.md"
+	ln -sfn ${PWD}/shell.sh ~/.shell.sh
+	ln -sfn ${PWD}/shell.d ~/.shell.d
+	ln -sfn ${PWD}/shell.functions.d ~/.shell.functions.d
+	ln -sfn ${PWD}/shell.private.d ~/.shell.private.d
+	ln -sfn ${PWD}/zsh/zshrc ~/.zshrc
+	ln -sfn ${PWD}/vim/vimrc ~/.vimrc
+	mkdir -p ~/.vim ~/.config/nvim
+	ln -sfn ${PWD}/vim/coc-settings.json ~/.vim/coc-settings.json
+	ln -sfn ${PWD}/vim/coc-settings.json ~/.config/nvim/coc-settings.json
+	ln -sfn ${PWD}/tmux/tmux.conf ~/.tmux.conf
+	@if [ "$$(uname)" = "Linux" ]; then \
+		mkdir -p ~/.config/systemd/user; \
+		ln -sfn ${PWD}/tmux/tmux.service ~/.config/systemd/user/tmux.service; \
+	fi
+	ln -sfn ${PWD}/ag/ignore ~/.ignore
+	@if [ "$$(uname)" = "Darwin" ]; then \
+		mkdir -p ~/Library/Application\ Support/Code/User; \
+		ln -sfn ${PWD}/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json; \
+	fi
+	mkdir -p ~/.claude/hooks
+	ln -sfn ${PWD}/.claude/CLAUDE.md ~/.claude/CLAUDE.md
+	ln -sfn ${PWD}/claude/settings.json ~/.claude/settings.json
+	ln -sfn ${PWD}/claude/statusline.sh ~/.claude/statusline.sh
+	ln -sfn ${PWD}/claude/hooks/tmux-notify.sh ~/.claude/hooks/tmux-notify.sh
 
-.PHONY: private-files-backup
-private-files-backup: # Backup private config files (ssh keys etc).
-	./private-files/private-files-backup.sh
-
-.PHONY: private-files-restore
-private-files-restore: # Restore private config files (ssh keys etc).
-	./private-files/private-files-restore.sh
+.PHONY: iterm-profiles
+iterm-profiles: # Install iTerm2 dynamic profiles (macOS).
+	@mkdir -p ~/Library/Application\ Support/iTerm2/DynamicProfiles
+	@jq -s '{"Profiles": .}' terminal/iTerm2/*.json > ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json
+	@echo "Installed $$(jq '.Profiles | length' ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json) profiles"
 
 .PHONY: install-binaries
 install-binaries: # Install dotfiles binaries to /usr/local/bin.
